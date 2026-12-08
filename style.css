@@ -253,6 +253,16 @@ main { display: block; }
 .also-known { color: var(--muted); font-size: 0.9rem; font-style: italic; margin: 4px 0 0; }
 
 .treatment-img { border-radius: var(--radius); margin-bottom: 10px; max-height: 280px; width: 100%; object-fit: cover; }
+/* Portrait promo artwork: show the whole flyer instead of cropping a band out
+   of it. .treatment-img suits wide banners; a 4:5 flyer needs the full image. */
+.treatment-img-full {
+  max-height: none;
+  object-fit: contain;
+  max-width: 440px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
 .img-caption { font-size: 0.8rem; color: var(--muted); text-align: center; margin: -6px 0 10px; font-style: italic; }
 
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
