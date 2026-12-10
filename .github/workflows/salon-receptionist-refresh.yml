@@ -65,7 +65,6 @@ jobs:
 
       - name: Check safe deployment and Function syntax
         run: |
-          python3 -m unittest discover -s .github/receptionist -p 'test_deployment.py'
           node --check .github/receptionist/functions/common.private.js
           node --check .github/receptionist/functions/send-booking-link.js
           node --check .github/receptionist/functions/take-message.js
@@ -75,17 +74,6 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 .github/receptionist/refresh_kb.py --site-dir .
 
-      - name: Deploy refreshed lookup assets and Functions, preserving owner notifications
-        env:
-          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
-          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
-          SALON_WEBHOOK_SECRET: ${{ secrets.SALON_WEBHOOK_SECRET }}
-        run: python3 .github/receptionist/deploy-functions.py --preserve-owner-notify
-
-      - name: Verify the live document and booking lookup assets without sending SMS
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
-          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
-          SALON_WEBHOOK_SECRET: ${{ secrets.SALON_WEBHOOK_SECRET }}
-        run: python3 .github/receptionist/verify-deployment.py
+      # Twilio Functions are NOT deployed from this repo. Deploys run only from the canonical script
+      # conductor/tools/salon-receptionist/deploy-functions.py (this copy lacked incoming-call and
+      # dropped the handset ring on 8-9 Dec 2026).

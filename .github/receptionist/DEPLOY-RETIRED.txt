@@ -1,0 +1,1 @@
+The Twilio deploy script is retired here (10 Dec 2026). Deploy only from conductor/tools/salon-receptionist/deploy-functions.py; this copy lacked incoming-call and dropped the handset ring on 8-9 Dec.
