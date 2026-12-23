@@ -65,3 +65,23 @@ shoulder massage, and back of legs and foot massage.
 
 Promo price was $169; the standing price is $175 and the treatment still has its
 own page at `reiki.html`. Image: `img/promo-reiki.png` (still in `img/`).
+
+---
+
+## Christmas Pamper Packages — off Current Specials 23 December 2026
+
+The season finished. The `christmas-packages.html` page itself is untouched and
+still live, with its menu and footer links, so nothing is lost — only the block on
+Current Specials came off.
+
+To run it again next November: put this back in `promotions.html`, between the
+`<p class="promo-note">` line and the Fresh Start Facial, and update the dates.
+
+```html
+<article class="treatment">
+  <p class="kicker">Until 23 December</p>
+  <h2>Christmas Pamper Packages</h2>
+  <p>Three packages put together for the season, from $159 &mdash; Sparkle &amp; Shine, Festive Refresh and All Is Calm. Buy one as a gift voucher or enjoy it yourself, up until our last day of trade on <strong>23 December</strong>.</p>
+  <p class="sub-prices"><a href="christmas-packages.html">See the Christmas packages &rarr;</a></p>
+</article>
+```
